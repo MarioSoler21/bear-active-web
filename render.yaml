@@ -1,0 +1,16 @@
+services:
+  - type: web
+    runtime: static
+    name: bear-active-wear
+    buildCommand: echo "Sitio estático, no requiere build"
+    staticPublishPath: .
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=86400
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin

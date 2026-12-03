@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEAR Active Wear · Ropa deportiva hondureña</title>
+<meta name="description" content="BEAR Active Wear: leggings y ropa deportiva cómoda para todos los tipos de cuerpo. Tallas S a 2XL. Envíos a todo Honduras.">
+<meta name="theme-color" content="#231f20">
+<meta property="og:title" content="BEAR Active Wear · Strong body. Strong faith.">
+<meta property="og:description" content="Ropa deportiva hondureña para todos los tipos de cuerpo. Tallas S a 2XL.">
+<meta property="og:image" content="assets/img/hero.jpg">
+<link rel="icon" type="image/png" href="assets/img/mark_k.png">
+<link rel="preload" href="assets/fonts/josefin-slab-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/vendor/lenis.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
+</head>
+<body>
+
+<div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
+
+<header class="site-header" id="header">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="BEAR Active Wear, inicio">
+      <img class="mk" src="assets/img/mark_w.png" alt=""><img class="wd" src="assets/img/word_w.png" alt="BEAR">
+    </a>
+    <nav class="links" aria-label="Principal">
+      <a href="#tienda">Tienda</a><a href="#limited">Infinite Motion</a><a href="#experiencia">Experiencia</a><a href="#club">Loyalty Club</a><a href="#politicas">Políticas</a>
+    </nav>
+    <button class="cart-btn" id="openCart" aria-label="Abrir bolsa de compras">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="cart-label">Bolsa</span><span class="badge" id="count">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO 3D -->
+  <section class="hero" id="hero">
+    <canvas id="hero3d" aria-hidden="true"></canvas>
+    <img class="hero-fallback" src="assets/img/mark_w.png" alt="" aria-hidden="true">
+    <div class="wrap hero-inner">
+      <p class="eyebrow light" data-reveal>Ropa deportiva hondureña</p>
+      <h1 class="hero-title">
+        <span class="line"><span data-split>Strong body.</span></span>
+        <span class="line"><em data-split>Strong faith.</em></span>
+      </h1>
+      <p class="hero-copy" data-reveal>Prendas cómodas y de calidad para todos los tipos de cuerpo. Tallas S a 2XL, para el gym, Pilates, barre y tu día a día.</p>
+      <div class="ctas" data-reveal>
+        <a href="#tienda" class="btn solid magnetic"><span>Comprar ahora</span></a>
+        <a href="#limited" class="btn ghost magnetic"><span>Infinite Motion</span></a>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span></span>Desliza</div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee">
+      <span>Strong body</span><i>✦</i><span>Strong faith</span><i>✦</i><span>#BEBEAR</span><i>✦</i><span>Honduran Brand</span><i>✦</i><span>Sticker Pack de regalo</span><i>✦</i>
+      <span>Strong body</span><i>✦</i><span>Strong faith</span><i>✦</i><span>#BEBEAR</span><i>✦</i><span>Honduran Brand</span><i>✦</i><span>Sticker Pack de regalo</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- TIENDA -->
+  <section class="section" id="tienda">
+    <div class="wrap">
+      <div class="head">
+        <div data-reveal><p class="eyebrow">Colección</p><h2>Tienda</h2></div>
+        <div class="filters" id="filters" data-reveal></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- COLORES -->
+  <section class="colors" id="colores">
+    <div class="wrap colors-inner">
+      <figure class="colors-photo" data-reveal>
+        <div class="parallax" data-speed="0.12"><img src="assets/img/colores.jpg" alt="Leggings BEAR doblados en vino, caramelo, azul marino, negro y lila"></div>
+      </figure>
+      <div class="colors-copy">
+        <p class="eyebrow" data-reveal>Cinco colores</p>
+        <h2 data-reveal>Un mismo corazón.</h2>
+        <p data-reveal>Cada legging lleva el oso-corazón BEAR. Tela suave, que no transparenta y se mueve contigo.</p>
+        <ul class="swatches" data-reveal>
+          <li style="--c:#5c2234"><button data-jump="leg-vino">Vino</button></li>
+          <li style="--c:#a9561f"><button data-jump="leg-caramelo">Caramelo</button></li>
+          <li style="--c:#1f2f4f"><button data-jump="leg-marino">Azul marino</button></li>
+          <li style="--c:#1d1b1c"><button data-jump="leg-negro">Negro</button></li>
+          <li style="--c:#b7a6dc"><button data-jump="leg-lila">Lila</button></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFINITE MOTION -->
+  <section class="section limited" id="limited">
+    <div class="wrap">
+      <div class="head">
+        <div data-reveal><p class="eyebrow light">Limited Edition · Solo en bearactivehn.com</p><h2>Colección Infinite Motion</h2>
+          <p class="lead">Piezas en cantidades reducidas que no se venden por WhatsApp ni en pop-ups. Cuando se agotan, no vuelven.</p></div>
+      </div>
+      <div class="ltd-banner" data-reveal>
+        <div class="ltd-img"><div class="parallax" data-speed="0.08"><img src="assets/img/bag.jpg" alt="Bolsa VIP con la frase Infinite Motion starts here"></div></div>
+        <div class="ltd-copy"><b>Infinite Motion<br>starts here</b><p>Cada pieza de la colección llega en su bolsa VIP de edición especial.</p></div>
+      </div>
+      <div class="grid" id="ltdGrid"></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section class="section exp" id="experiencia">
+    <div class="wrap">
+      <div class="head"><div data-reveal><p class="eyebrow">Experiencia BEAR</p><h2>Así llega tu pedido</h2></div></div>
+      <div class="xgrid">
+        <article class="xcard tilt" data-reveal><div class="xi"><img src="assets/img/bagb.jpg" alt="Bolsa VIP BEAR"></div>
+          <div class="xt"><span class="num">01</span><h3>Bolsa VIP</h3><p>Empaque de edición especial para la nueva colección.</p></div></article>
+        <article class="xcard tilt" data-reveal><div class="xi"><img class="fit" src="assets/img/tag.jpg" alt="Tag BEAR con sello Honduran Brand"></div>
+          <div class="xt"><span class="num">02</span><h3>Tag con sello hondureño</h3><p>Guía de cuidado y el sello «Crafted abroad, driven by a Honduran Brand».</p></div></article>
+        <article class="xcard tilt" data-reveal><div class="xi"><img src="assets/img/stickers.jpg" alt="Stickers BEAR en un termo, un celular y una libreta"></div>
+          <div class="xt"><span class="num">03</span><h3>Sticker Pack BEAR</h3><p>Para tu termo, laptop o agenda. Lleva la marca contigo.</p><span class="gift">De regalo en cada compra</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOYALTY -->
+  <section class="section loyal" id="club">
+    <div class="wrap loyal-inner">
+      <div data-reveal>
+        <p class="eyebrow">Fidelización</p>
+        <h2>BEAR Loyalty Club</h2>
+        <p class="lead dark">Cada compra suma un hito. Al completar el tercero recibes un accesorio BEAR y el ciclo vuelve a empezar.</p>
+        <div class="bar"><i id="bar"></i></div>
+        <small id="loyaltyTxt" class="muted"></small>
+      </div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </section>
+
+  <!-- POLÍTICAS -->
+  <section class="section policy" id="politicas">
+    <div class="wrap">
+      <div class="head"><div data-reveal><p class="eyebrow">Compra con confianza</p><h2>Políticas</h2></div></div>
+      <div class="pgrid">
+        <div class="pbox" data-reveal><h3>Cambios</h3><p>Cambios de talla o color dentro de los 7 días posteriores a recibir tu pedido, con la prenda sin uso y con su tag.</p></div>
+        <div class="pbox" data-reveal><h3>Devoluciones</h3><p>Si la prenda llega con un defecto de fábrica, la reponemos sin costo. Escríbenos con una foto del producto.</p></div>
+        <div class="pbox" data-reveal><h3>Envíos</h3><p>Entregas a todo Honduras por transporte nacional en 24–48 h hábiles. Te enviamos el número de guía por WhatsApp.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-big" aria-hidden="true">#BEBEAR</div>
+    <div class="fgrid">
+      <div><img class="fmk" src="assets/img/mark_w.png" alt=""><img class="fwd" src="assets/img/word_w.png" alt="BEAR"><p class="crafted">Crafted abroad, driven by a<b>Honduran Brand</b></p></div>
+      <div><h4>Síguenos</h4><ul><li><a href="https://instagram.com/BearActiveWearHN" target="_blank" rel="noopener">Instagram · @BearActiveWearHN</a></li><li>Facebook · Bear Active Wear</li><li>TikTok · BEAR Active</li></ul></div>
+      <div><h4>Ayuda</h4><ul><li><a href="#politicas">Cambios y devoluciones</a></li><li><a href="#club">BEAR Loyalty Club</a></li><li>San Pedro Sula, Honduras</li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 BEAR Active Wear · bearactivehn.com</span><span>Gracias por ser parte del club.</span></div>
+  </div>
+</footer>
+
+<!-- BOLSA -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Bolsa de compras" aria-hidden="true">
+  <div class="dh"><h3>Tu bolsa</h3><button id="closeCart" aria-label="Cerrar bolsa">×</button></div>
+  <div class="items" id="items" data-lenis-prevent></div>
+  <form class="df" id="df">
+    <div class="row"><span>Subtotal</span><span id="sub">L0</span></div>
+    <div class="row" id="discRow" hidden><span>Descuento Loyalty (5 %)</span><span id="disc"></span></div>
+    <div class="row"><span>Envío</span><span id="ship"></span></div>
+    <div class="row soft"><span>Sticker Pack BEAR</span><span>Regalo</span></div>
+    <div class="perk" id="perk"></div>
+    <div class="row tot"><span>Total</span><span id="tot">L0</span></div>
+    <label class="sr" for="name">Nombre completo</label><input id="name" placeholder="Nombre completo" autocomplete="name">
+    <label class="sr" for="city">Ciudad y dirección de envío</label><input id="city" placeholder="Ciudad / dirección de envío" autocomplete="street-address">
+    <button type="submit" class="btn dark" id="checkout"><span>Confirmar pedido</span></button>
+    <a class="btn line" id="wa" href="#" target="_blank" rel="noopener"><span>Enviar pedido por WhatsApp</span></a>
+  </form>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="mbox">
+  <div class="ty" id="mtitle">Thank you<br>for your Order</div>
+  <p id="mtxt"></p>
+  <button class="btn solid" id="mclose"><span>Seguir comprando</span></button>
+</div></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script type="module" src="assets/js/hero3d.js"></script>
+</body>
+</html>
