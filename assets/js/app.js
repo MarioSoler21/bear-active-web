@@ -7,34 +7,41 @@
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   /* ================= DATOS ================= */
-  const SHIP = 100, SIZES = ["S", "M", "L", "XL", "2XL"];
-  // Número de WhatsApp del negocio (formato internacional, sin + ni espacios). Vacío = el cliente elige contacto.
+  const SHIP = 40, SIZES = ["S", "M", "L", "XL"];
+  // Número de WhatsApp del negocio (formato internacional, sin + ni espacios). Si queda vacío se usa el enlace de WhatsApp Business.
   const WHATSAPP = "";
+  const WHATSAPP_LINK = "https://wa.me/message/Z4B432QHN3PWP1";
   const img = (n) => `assets/img/${n}.jpg`;
+  // Colores de la línea Infinite Sets (catálogo BEAR)
+  const SET_COLORS = [["Malva", "#6e4a5e"], ["Midnight Black", "#1d1b1c"], ["Indigo", "#2c3a5e"], ["Mocca", "#6b4636"], ["Lavender", "#b9aede"]];
+  const st = (s, m, l, xl) => ({ S: s, M: m, L: l, XL: xl });
   const PRODUCTS = [
-    { id: "leg-negro", name: "Legging BEAR", color: "Negro", img: "leg_negro", cat: "Leggings", price: 899, tag: "Más vendido", stock: { S: 5, M: 3, L: 6, XL: 4, "2XL": 2 } },
-    { id: "leg-marino", name: "Legging BEAR", color: "Azul marino", img: "leg_marino", cat: "Leggings", price: 899, stock: { S: 4, M: 2, L: 5, XL: 3, "2XL": 2 } },
-    { id: "leg-vino", name: "Legging BEAR", color: "Vino", img: "leg_vino", cat: "Leggings", price: 899, stock: { S: 3, M: 2, L: 4, XL: 2, "2XL": 1 } },
-    { id: "leg-caramelo", name: "Legging BEAR", color: "Caramelo", img: "leg_caramelo", cat: "Leggings", price: 899, tag: "Nuevo color", stock: { S: 2, M: 3, L: 3, XL: 2, "2XL": 1 } },
-    { id: "leg-lila", name: "Legging BEAR", color: "Lila", img: "leg_lila", cat: "Leggings", price: 899, stock: { S: 4, M: 1, L: 3, XL: 2, "2XL": 0 } },
-    { id: "calcetas", name: "Calcetas BEAR", color: "Blanco o negro", img: "calcetas", cat: "Accesorios", price: 220, opts: ["Blanco", "Negro"], stock: { Blanco: 10, Negro: 8 } },
+    { id: "long-top", name: "Long Top", img: "ig_long_top", cat: "Prendas", price: 849, colors: SET_COLORS, stock: st(6, 5, 6, 4) },
+    { id: "short", name: "Short", img: "ig_short", cat: "Prendas", price: 829, colors: SET_COLORS, stock: st(5, 4, 5, 3) },
+    { id: "legging", name: "Legging", img: "ig_legging", cat: "Prendas", price: 899, tag: "Más vendido", colors: SET_COLORS, stock: st(6, 5, 6, 4) },
+    { id: "set-short", name: "Long Top + Short Set", img: "ig_set_short", cat: "Sets", price: 1599, tag: "Set 2 piezas", colors: SET_COLORS, stock: st(4, 3, 4, 2) },
+    { id: "set-legging", name: "Long Top + Legging Set", img: "ig_set_legging", cat: "Sets", price: 1699, tag: "Set 2 piezas", colors: SET_COLORS, stock: st(4, 3, 4, 2) },
+    { id: "gym-bag", name: "Gym Bag", img: "ig_gym_bag", cat: "Accesorios", price: 820, colors: [["Rosado", "#e8b4b8"], ["Gris", "#9c9a9e"], ["Lila", "#b9aede"]], stock: { U: 8 } },
+    { id: "caps", name: "Dry Fit Cap", img: "ig_caps", cat: "Accesorios", price: 400, colors: [["Gris", "#9c9a9e"], ["Rosado", "#e8b4b8"], ["Blanco", "#f3f1ee"]], stock: { U: 10 } },
+    { id: "headbands", name: "Head Band", img: "ig_headbands", cat: "Accesorios", price: 190, colors: [["Negro", "#1d1b1c"], ["Gris", "#9c9a9e"]], stock: { U: 12 } },
   ];
   const LIMITED = [
-    { id: "ims-vino", name: "Infinite Motion Set", color: "Mauve · Limited", img: "ims_vino", price: 1000, ltd: true, stock: { S: 2, M: 1, L: 2, XL: 1, "2XL": 1 } },
-    { id: "ims-caramelo", name: "Infinite Motion Set", color: "Caramelo · Limited", img: "ims_caramelo", price: 1000, ltd: true, stock: { S: 1, M: 2, L: 2, XL: 1, "2XL": 1 } },
-    { id: "ims-marino", name: "Infinite Motion Set", color: "Azul marino · Limited", img: "ims_marino", price: 1000, ltd: true, stock: { S: 1, M: 1, L: 2, XL: 1, "2XL": 0 } },
+    { id: "onez-black", name: "OneZ Flare", sub: "Midnight Black", img: "ig_onez_black", price: 1099, ltd: true, stock: st(2, 2, 2, 1) },
+    { id: "onez-aqua", name: "OneZ Flare", sub: "Aqua Marine", img: "ig_onez_aqua", price: 1099, ltd: true, stock: st(2, 1, 2, 1) },
+    { id: "onez-mocha", name: "OneZ Flare", sub: "Terra Brown", img: "ig_onez_mocha", price: 1099, ltd: true, stock: st(1, 2, 1, 1) },
+    { id: "flare-set", name: "Limited Flare Set", sub: "Edición limitada", img: "ig_flare_set", price: 1699, ltd: true, stock: st(1, 1, 1, 1) },
   ];
   const ALL = [...PRODUCTS, ...LIMITED];
 
   /* ================= ESTADO (localStorage) ================= */
   const store = {
-    get(k, d) { try { const v = localStorage.getItem("bear3_" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem("bear3_" + k, JSON.stringify(v)); } catch (e) {} },
+    get(k, d) { try { const v = localStorage.getItem("bear4_" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("bear4_" + k, JSON.stringify(v)); } catch (e) {} },
   };
   const saved = store.get("stock", null);
   if (saved) ALL.forEach((p) => { if (saved[p.id]) p.stock = saved[p.id]; });
   const find = (id) => ALL.find((p) => p.id === id);
-  let cart = store.get("cart", []).filter((c) => find(c.id));
+  let cart = store.get("cart", []).filter((c) => find(c.id) && c.size in find(c.id).stock);
   let orders = store.get("orders", 0), filter = "Todo";
   const sel = {};
   const L = (n) => "L" + n.toLocaleString("en-US");
@@ -46,16 +53,21 @@
   function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("show"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("show"), 2000); }
 
   /* ================= RENDER ================= */
+  const oneSize = (p) => !p.stock.S;
+  const label = (p, c) => (c.color ? c.color : p.sub || "") + (c.size !== "U" ? " · Talla " + c.size : "");
   function card(p) {
-    const opts = p.opts || SIZES, s = sel[p.id];
+    const s = sel[p.id] || (sel[p.id] = {}), sizes = oneSize(p) ? [] : SIZES;
+    if (oneSize(p)) s.s = "U";
     const left = total(p) - cart.filter((c) => c.id === p.id).reduce((a, c) => a + c.q, 0);
     const low = left > 0 && left <= 4, soldOut = left <= 0;
+    const colorTxt = p.colors ? (s.c || `${p.colors.length} colores`) : p.sub;
     return `<article class="card" id="p-${p.id}" data-reveal>
-      <div class="ph tilt"><img src="${img(p.img)}" alt="${p.name} color ${p.color}" loading="lazy" decoding="async"><span class="glare"></span>
+      <div class="ph tilt"><img src="${img(p.img)}" alt="${p.name}${p.sub ? " " + p.sub : ""} de BEAR Active" loading="lazy" decoding="async"><span class="glare"></span>
         ${p.ltd ? '<span class="tag ltd">Limited</span>' : p.tag ? `<span class="tag">${p.tag}</span>` : ""}</div>
       <h3>${p.name}</h3>
-      <div class="meta"><span>${p.color}</span><span class="price">${L(p.price)}</span></div>
-      <div class="sizes" role="group" aria-label="${p.opts ? "Color" : "Talla"}">${opts.map((z) => `<button class="sz ${s === z ? "on" : ""}" data-p="${p.id}" data-s="${z}" ${avail(p, z) <= 0 ? "disabled" : ""} aria-pressed="${s === z}">${z}</button>`).join("")}</div>
+      <div class="meta"><span>${colorTxt}</span><span class="price">${L(p.price)}</span></div>
+      ${p.colors ? `<div class="cdots" role="group" aria-label="Color">${p.colors.map(([n, h]) => `<button class="cl ${s.c === n ? "on" : ""}" style="--c:${h}" data-p="${p.id}" data-c="${n}" title="${n}" aria-label="Color ${n}" aria-pressed="${s.c === n}"></button>`).join("")}</div>` : ""}
+      ${sizes.length ? `<div class="sizes" role="group" aria-label="Talla">${sizes.map((z) => `<button class="sz ${s.s === z ? "on" : ""}" data-p="${p.id}" data-s="${z}" ${avail(p, z) <= 0 ? "disabled" : ""} aria-pressed="${s.s === z}">${z}</button>`).join("")}</div>` : ""}
       <div class="stock ${low ? "low" : ""}">${soldOut ? "Agotado" : low ? `¡Solo quedan ${left}!` : `${left} disponibles`}</div>
       <button class="add" data-add="${p.id}" ${soldOut ? "disabled" : ""}>${soldOut ? "Agotado" : "Agregar a la bolsa"}</button>
     </article>`;
@@ -96,7 +108,7 @@
     }
     $("#df").style.display = "grid";
     $("#items").innerHTML = cart.map((c, i) => { const p = find(c.id); return `<div class="it"><img src="${img(p.img)}" alt="">
-      <div><b>${p.name}</b><small>${p.opts ? c.size : p.color + " · Talla " + c.size}</small>
+      <div><b>${p.name}</b><small>${label(p, c)}</small>
       <div class="qty"><button data-q="${i}" data-d="-1" aria-label="Quitar uno">−</button>${c.q}<button data-q="${i}" data-d="1" aria-label="Agregar uno">+</button></div></div>
       <div style="text-align:right"><div>${L(p.price * c.q)}</div><button class="rm" data-rm="${i}">Quitar</button></div></div>`; }).join("");
     const t = totals();
@@ -115,9 +127,10 @@
     if (!name || !city) { ev && ev.preventDefault(); toast("Completa tu nombre y dirección"); return; }
     const t = totals(), code = "BA-" + Date.now().toString().slice(-6);
     if (viaWa) {
-      const lines = cart.map((c) => { const p = find(c.id); return `• ${c.q} × ${p.name} (${p.opts ? c.size : p.color + ", " + c.size}) ${L(p.price * c.q)}`; }).join("\n");
+      const lines = cart.map((c) => { const p = find(c.id); return `• ${c.q} × ${p.name} (${label(p, c)}) ${L(p.price * c.q)}`; }).join("\n");
       const msg = `Hola BEAR Active, quiero hacer este pedido (${code}):\n${lines}\n• Sticker Pack BEAR (regalo)\nTotal: ${L(t.tot)}\nNombre: ${name}\nEnvío a: ${city}`;
-      ev.currentTarget.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      if (WHATSAPP) ev.currentTarget.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      else { ev.currentTarget.href = WHATSAPP_LINK; try { navigator.clipboard.writeText(msg); } catch (e) {} setTimeout(() => toast("Pedido copiado: pégalo en el chat de WhatsApp"), 400); }
     }
     cart.forEach((c) => { find(c.id).stock[c.size] -= c.q; }); // inventario automático
     orders++; cart = []; save(); openCart(false); render();
@@ -130,19 +143,21 @@
   document.addEventListener("click", (e) => {
     const t = e.target.closest("button,a"); if (!t) return;
     if (t.dataset.f) { filter = t.dataset.f; render(); }
-    else if (t.dataset.s) { sel[t.dataset.p] = t.dataset.s; render(); }
+    else if (t.dataset.s) { (sel[t.dataset.p] ||= {}).s = t.dataset.s; render(); }
+    else if (t.dataset.c) { (sel[t.dataset.p] ||= {}).c = t.dataset.c; render(); }
     else if (t.dataset.add) {
-      const p = find(t.dataset.add), sz = sel[p.id];
-      if (!sz) { toast(p.opts ? "Elige un color primero" : "Elige una talla primero"); return; }
-      if (avail(p, sz) <= 0) { toast("Sin existencias en esa opción"); return; }
-      const ex = cart.find((c) => c.id === p.id && c.size === sz); ex ? ex.q++ : cart.push({ id: p.id, size: sz, q: 1 });
-      save(); render(); toast(`${p.name}${p.opts ? "" : " " + p.color} · ${sz} agregado`);
+      const p = find(t.dataset.add), s = sel[p.id] || {}, sz = s.s, color = s.c;
+      if (p.colors && !color) { toast("Elige un color primero"); return; }
+      if (!sz) { toast("Elige una talla primero"); return; }
+      if (avail(p, sz) <= 0) { toast("Sin existencias en esa talla"); return; }
+      const ex = cart.find((c) => c.id === p.id && c.size === sz && c.color === color); ex ? ex.q++ : cart.push({ id: p.id, size: sz, color, q: 1 });
+      save(); render(); toast(`${p.name} · ${label(p, { color, size: sz })} agregado`);
     }
     else if (t.dataset.q) { const c = cart[t.dataset.q], d = +t.dataset.d, p = find(c.id);
       if (d > 0 && avail(p, c.size) <= 0) { toast("No hay más existencias"); return; }
       c.q += d; if (c.q <= 0) cart.splice(t.dataset.q, 1); save(); render(); }
     else if (t.dataset.rm) { cart.splice(t.dataset.rm, 1); save(); render(); }
-    else if (t.dataset.jump) { e.preventDefault(); filter = "Todo"; render(); const el = $("#p-" + t.dataset.jump); go(el, -120); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1500); }
+    else if (t.dataset.jump) { e.preventDefault(); filter = "Todo"; if (t.dataset.color) (sel[t.dataset.jump] ||= {}).c = t.dataset.color; render(); const el = $("#p-" + t.dataset.jump); go(el, -120); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1500); }
     else if (t.id === "openCart") openCart(true);
     else if (t.id === "closeCart" || t.dataset.close !== undefined) { openCart(false); }
     else if (t.id === "mclose") $("#modal").classList.remove("show");
